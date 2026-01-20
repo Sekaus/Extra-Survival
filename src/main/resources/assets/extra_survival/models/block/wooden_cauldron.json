@@ -1,0 +1,9 @@
+{
+  "parent": "extra_survival:custom/wooden_cauldron",
+  "textures": {
+    "all": "extra_survival:block/wooden_cauldron",
+    "particle": "extra_survival:block/wooden_cauldron",
+    "0": "extra_survival:block/wooden_cauldron"
+  },
+  "render_type": "solid"
+}

@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT License"
+
+[[mods]]
+modId="extra_survival"
+version="0.0.0"
+displayName="Extra Survival"
+displayURL="https://mcreator.net"
+credits="Created using mod maker MCreator - https://mcreator.net/about"
+authors="MCreator"
+description="This survival mod adds a rustic wooden cauldron for collecting rainwater and a bait block that attracts herbivorous animals like cows and rabbits. The bait block's enticing scents and the wooden cauldron help you gather resources more easily, enhancing your survival in the wild. This mod makes it easier to craft a campfire and makes it more useful by making it a requirement in order to craft a furnace."
+
+# Start of user code block mod configuration
+# End of user code block mod configuration
+
+[[dependencies.extra_survival]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1]"
+    ordering="AFTER"
+    side="BOTH"
+
+
+
+
+# Start of user code block dependencies configuration
+# End of user code block dependencies configuration

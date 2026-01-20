@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "map": {
+        "0": "wooden_cauldron",
+        "1": "minecraft:water_still"
+      },
+      "name": "default"
+    }
+  }
+}

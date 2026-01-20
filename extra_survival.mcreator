@@ -1,0 +1,307 @@
+{
+  "mod_elements": [
+    {
+      "name": "WoodenCauldron",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "wooden_cauldron",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/extrasurvival/block/entity/WoodenCauldronBlockEntity.java",
+          "src/main/resources/assets/extra_survival/models/item/wooden_cauldron.json",
+          "src/main/resources/assets/extra_survival/blockstates/wooden_cauldron.json",
+          "src/main/resources/data/extra_survival/loot_tables/blocks/wooden_cauldron.json",
+          "src/main/resources/assets/extra_survival/models/block/wooden_cauldron.json",
+          "src/main/java/net/mcreator/extrasurvival/block/WoodenCauldronBlock.java"
+        ]
+      }
+    },
+    {
+      "name": "ExtraSurvival",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "extra_survival",
+      "metadata": {
+        "files": []
+      }
+    },
+    {
+      "name": "WoodenCauldronRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "wooden_cauldron_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/extra_survival/recipes/wooden_cauldron_recipe.json"
+        ]
+      }
+    },
+    {
+      "name": "WoodenCauldronLevel1",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "wooden_cauldron_level_1",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/extra_survival/models/block/wooden_cauldron_level_1.json",
+          "src/main/resources/data/extra_survival/loot_tables/blocks/wooden_cauldron_level_1.json",
+          "src/main/resources/assets/extra_survival/blockstates/wooden_cauldron_level_1.json",
+          "src/main/java/net/mcreator/extrasurvival/block/entity/WoodenCauldronLevel1BlockEntity.java",
+          "src/main/java/net/mcreator/extrasurvival/block/WoodenCauldronLevel1Block.java"
+        ]
+      }
+    },
+    {
+      "name": "RightClickOnWoodenCauldronWithItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "right_click_on_wooden_cauldron_with_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/extrasurvival/procedures/RightClickOnWoodenCauldronWithItemProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "WoodenCauldronLevel2",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "wooden_cauldron_level_2",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/extra_survival/blockstates/wooden_cauldron_level_2.json",
+          "src/main/resources/assets/extra_survival/models/block/wooden_cauldron_level_2.json",
+          "src/main/java/net/mcreator/extrasurvival/block/entity/WoodenCauldronLevel2BlockEntity.java",
+          "src/main/resources/data/extra_survival/loot_tables/blocks/wooden_cauldron_level_2.json",
+          "src/main/java/net/mcreator/extrasurvival/block/WoodenCauldronLevel2Block.java"
+        ]
+      }
+    },
+    {
+      "name": "WoodenCauldronLevel3",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "wooden_cauldron_level_3",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/extra_survival/loot_tables/blocks/wooden_cauldron_level_3.json",
+          "src/main/resources/assets/extra_survival/blockstates/wooden_cauldron_level_3.json",
+          "src/main/resources/assets/extra_survival/models/block/wooden_cauldron_level_3.json",
+          "src/main/java/net/mcreator/extrasurvival/block/WoodenCauldronLevel3Block.java"
+        ]
+      }
+    },
+    {
+      "name": "WoodenCauldronOnTickUpdate",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "wooden_cauldron_on_tick_update",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "blockstate",
+            "type": "blockstate"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/extrasurvival/procedures/WoodenCauldronOnTickUpdateProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "Campfire",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "campfire",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/minecraft/recipes/campfire.json",
+          "src/main/resources/data/extra_survival/advancements/recipes/campfire.json"
+        ]
+      }
+    },
+    {
+      "name": "FurnaceRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "furnace_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/extra_survival/advancements/recipes/furnace_recipe.json",
+          "src/main/resources/data/minecraft/recipes/furnace.json"
+        ]
+      }
+    },
+    {
+      "name": "ModEvents",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "mod_events",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/extrasurvival/ModEvents.java"
+        ]
+      }
+    },
+    {
+      "name": "Bait",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "bait",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/extrasurvival/block/entity/BaitBlockEntity.java",
+          "src/main/java/net/mcreator/extrasurvival/block/BaitBlock.java",
+          "src/main/resources/assets/extra_survival/models/item/bait.json",
+          "src/main/resources/assets/extra_survival/blockstates/bait.json",
+          "src/main/resources/data/extra_survival/loot_tables/blocks/bait.json",
+          "src/main/resources/assets/extra_survival/models/block/bait.json"
+        ]
+      }
+    },
+    {
+      "name": "RightClickOnBait",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "right_click_on_bait",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/extrasurvival/procedures/RightClickOnBaitProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "BaitRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "bait_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/extra_survival/advancements/recipes/bait_recipe.json",
+          "src/main/resources/data/extra_survival/recipes/bait_recipe.json"
+        ]
+      }
+    }
+  ],
+  "variable_elements": [],
+  "sound_elements": [],
+  "tag_elements": {},
+  "tab_element_order": {},
+  "language_map": {
+    "en_us": {
+      "block.extra_survival.wooden_cauldron": "Wooden Cauldron",
+      "item_group.extra_survival.extra_survival": "Extra Survival",
+      "block.extra_survival.wooden_cauldron_level_1": "Wooden Cauldron",
+      "block.extra_survival.wooden_cauldron_level_2": "Wooden Cauldron",
+      "block.extra_survival.wooden_cauldron_level_3": "Wooden Cauldron",
+      "block.extra_survival.bait": "Bait"
+    }
+  },
+  "metadata": {
+    "files": [
+      "src/main/resources/pack.mcmeta",
+      "src/main/java/net/mcreator/extrasurvival/init/ExtraSurvivalModTabs.java",
+      "src/main/resources/META-INF/mods.toml",
+      "src/main/java/net/mcreator/extrasurvival/ExtraSurvivalMod.java",
+      "src/main/java/net/mcreator/extrasurvival/init/ExtraSurvivalModBlocks.java",
+      "src/main/java/net/mcreator/extrasurvival/init/ExtraSurvivalModBlockEntities.java",
+      "src/main/java/net/mcreator/extrasurvival/init/ExtraSurvivalModItems.java"
+    ]
+  },
+  "foldersRoot": {
+    "name": "~",
+    "children": []
+  },
+  "workspaceSettings": {
+    "modid": "extra_survival",
+    "modName": "Extra Survival",
+    "version": "0.0.0",
+    "description": "This survival mod adds a rustic wooden cauldron for collecting rainwater and a bait block that attracts herbivorous animals like cows and rabbits. The bait block\u0027s enticing scents and the wooden cauldron help you gather resources more easily, enhancing your survival in the wild. This mod makes it easier to craft a campfire and makes it more useful by making it a requirement in order to craft a furnace.",
+    "author": "MCreator",
+    "websiteURL": "https://mcreator.net",
+    "license": "MIT License",
+    "serverSideOnly": false,
+    "requiredMods": [],
+    "dependencies": [],
+    "dependants": [],
+    "mcreatorDependencies": [],
+    "currentGenerator": "forge-1.20.1",
+    "credits": "Created using mod maker MCreator - https://mcreator.net/about",
+    "modElementsPackage": "net.mcreator.extrasurvival"
+  },
+  "mcreatorVersion": 202500228610
+}

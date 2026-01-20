@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "water",
+  "category": "building",
+  "pattern": [
+    "a a",
+    "bab",
+    "c c"
+  ],
+  "key": {
+    "a": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "b": {
+      "tag": "minecraft:wooden_stairs"
+    },
+    "c": {
+      "tag": "minecraft:wooden_fences"
+    }
+  },
+  "result": {
+    "item": "extra_survival:wooden_cauldron",
+    "count": 1
+  }
+}

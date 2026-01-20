@@ -1,0 +1,10 @@
+{
+  "parent": "extra_survival:custom/wooden_cauldron_level_1",
+  "textures": {
+    "all": "extra_survival:block/wooden_cauldron",
+    "particle": "extra_survival:block/wooden_cauldron",
+    "0": "extra_survival:block/wooden_cauldron",
+    "1": "minecraft:block/water_still"
+  },
+  "render_type": "translucent"
+}

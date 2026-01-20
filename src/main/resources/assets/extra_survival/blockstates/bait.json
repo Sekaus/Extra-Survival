@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "extra_survival:block/bait"
+    },
+    "facing=east": {
+      "model": "extra_survival:block/bait",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "extra_survival:block/bait",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "extra_survival:block/bait",
+      "y": 270
+    }
+  }
+}

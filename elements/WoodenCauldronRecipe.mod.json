@@ -1,0 +1,49 @@
+{
+  "_fv": 79,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "water",
+    "unlockingItems": [],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "BUILDING",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      {
+        "value": "TAG:minecraft:wooden_slabs"
+      },
+      {
+        "value": ""
+      },
+      {
+        "value": "TAG:minecraft:wooden_slabs"
+      },
+      {
+        "value": "TAG:minecraft:wooden_stairs"
+      },
+      {
+        "value": "TAG:minecraft:wooden_slabs"
+      },
+      {
+        "value": "TAG:minecraft:wooden_stairs"
+      },
+      {
+        "value": "TAG:minecraft:wooden_fences"
+      },
+      {
+        "value": ""
+      },
+      {
+        "value": "TAG:minecraft:wooden_fences"
+      }
+    ],
+    "recipeReturnStack": {
+      "value": "CUSTOM:WoodenCauldron"
+    },
+    "name": "wooden_cauldron_recipe",
+    "namespace": "mod"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "extra_survival:custom/bait",
+  "textures": {
+    "all": "extra_survival:block/bait",
+    "particle": "extra_survival:block/bait",
+    "1": "extra_survival:block/bait"
+  },
+  "render_type": "solid"
+}
