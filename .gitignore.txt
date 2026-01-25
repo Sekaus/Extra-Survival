@@ -1,1 +1,1 @@
-**/MojanModdels/
+\models\MojanModdels
