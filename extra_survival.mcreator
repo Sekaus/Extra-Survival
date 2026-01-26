@@ -255,6 +255,133 @@
           "src/main/resources/data/extra_survival/recipes/bait_recipe.json"
         ]
       }
+    },
+    {
+      "name": "Campfire1",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "campfire_1",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/extra_survival/models/block/campfire_1.json",
+          "src/main/resources/assets/extra_survival/models/item/campfire_1.json",
+          "src/main/resources/data/extra_survival/loot_tables/blocks/campfire_1.json",
+          "src/main/java/net/mcreator/extrasurvival/block/Campfire1Block.java",
+          "src/main/resources/assets/extra_survival/blockstates/campfire_1.json"
+        ]
+      }
+    },
+    {
+      "name": "Campfire2",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "campfire_2",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/extra_survival/loot_tables/blocks/campfire_2.json",
+          "src/main/java/net/mcreator/extrasurvival/block/Campfire2Block.java",
+          "src/main/resources/assets/extra_survival/models/item/campfire_2.json",
+          "src/main/resources/assets/extra_survival/blockstates/campfire_2.json",
+          "src/main/resources/assets/extra_survival/models/block/campfire_2.json"
+        ]
+      }
+    },
+    {
+      "name": "Campfire3",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "campfire_3",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/extra_survival/models/item/campfire_3.json",
+          "src/main/resources/assets/extra_survival/blockstates/campfire_3.json",
+          "src/main/resources/assets/extra_survival/models/block/campfire_3.json",
+          "src/main/resources/data/extra_survival/loot_tables/blocks/campfire_3.json",
+          "src/main/java/net/mcreator/extrasurvival/block/Campfire3Block.java"
+        ]
+      }
+    },
+    {
+      "name": "CampfireLog",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "campfire_log",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/extra_survival/models/item/campfire_log.json",
+          "src/main/java/net/mcreator/extrasurvival/item/CampfireLogItem.java"
+        ]
+      }
+    },
+    {
+      "name": "BuildCampfire",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "build_campfire",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "blockstate",
+            "type": "blockstate"
+          },
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/extrasurvival/procedures/BuildCampfireProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "CampfireLogRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "campfire_log_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/extra_survival/recipes/campfire_log_recipe.json"
+        ]
+      }
+    },
+    {
+      "name": "BuildYourFirstCapfire",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "build_your_first_capfire",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/extra_survival/advancements/build_your_first_capfire.json"
+        ]
+      }
     }
   ],
   "variable_elements": [],
@@ -268,7 +395,13 @@
       "block.extra_survival.wooden_cauldron_level_1": "Wooden Cauldron",
       "block.extra_survival.wooden_cauldron_level_2": "Wooden Cauldron",
       "block.extra_survival.wooden_cauldron_level_3": "Wooden Cauldron",
-      "block.extra_survival.bait": "Bait"
+      "block.extra_survival.bait": "Bait",
+      "block.extra_survival.campfire_1": "Campfire 1",
+      "block.extra_survival.campfire_2": "Campfire 1",
+      "block.extra_survival.campfire_3": "Campfire 1",
+      "item.extra_survival.campfire_log": "Campfire Log",
+      "advancements.build_your_first_capfire.title": "Build Your First Capfire!",
+      "advancements.build_your_first_capfire.descr": "Build your first capfire by placing 4 campfire logs."
     }
   },
   "metadata": {
@@ -289,7 +422,7 @@
   "workspaceSettings": {
     "modid": "extra_survival",
     "modName": "Extra Survival",
-    "version": "0.0.0",
+    "version": "0.0.1",
     "description": "This survival mod adds a rustic wooden cauldron for collecting rainwater and a bait block that attracts herbivorous animals like cows and rabbits. The bait block\u0027s enticing scents and the wooden cauldron help you gather resources more easily, enhancing your survival in the wild. This mod makes it easier to craft a campfire and makes it more useful by making it a requirement in order to craft a furnace.",
     "author": "MCreator",
     "websiteURL": "https://mcreator.net",

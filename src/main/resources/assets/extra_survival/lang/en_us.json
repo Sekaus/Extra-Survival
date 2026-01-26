@@ -4,5 +4,11 @@
   "block.extra_survival.wooden_cauldron_level_1": "Wooden Cauldron",
   "block.extra_survival.wooden_cauldron_level_2": "Wooden Cauldron",
   "block.extra_survival.wooden_cauldron_level_3": "Wooden Cauldron",
-  "block.extra_survival.bait": "Bait"
+  "block.extra_survival.bait": "Bait",
+  "block.extra_survival.campfire_1": "Campfire 1",
+  "block.extra_survival.campfire_2": "Campfire 1",
+  "block.extra_survival.campfire_3": "Campfire 1",
+  "item.extra_survival.campfire_log": "Campfire Log",
+  "advancements.build_your_first_capfire.title": "Build Your First Capfire!",
+  "advancements.build_your_first_capfire.descr": "Build your first capfire by placing 4 campfire logs."
 }

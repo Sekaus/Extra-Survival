@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "extra_survival:blocks/campfire_2",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "extra_survival:campfire_log",
+          "functions": [
+            {
+              "count": 2,
+              "function": "minecraft:set_count"
+            },
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

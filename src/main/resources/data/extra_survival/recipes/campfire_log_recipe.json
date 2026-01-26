@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "a",
+    "a"
+  ],
+  "key": {
+    "a": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "result": {
+    "item": "extra_survival:campfire_log",
+    "count": 2
+  }
+}

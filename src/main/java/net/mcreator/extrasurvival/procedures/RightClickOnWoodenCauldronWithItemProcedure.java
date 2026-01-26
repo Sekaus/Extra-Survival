@@ -24,86 +24,66 @@ import java.util.Random;
 public class RightClickOnWoodenCauldronWithItemProcedure {
 
     private static final Random RANDOM = new Random();
+    private static final ResourceLocation CERAMIC_BUCKET = new ResourceLocation("notreepunching:ceramic_bucket");
+    private static final ResourceLocation CERAMIC_BUCKET_WATER = new ResourceLocation("notreepunching:ceramic_bucket_water");
 
     @SubscribeEvent
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
-        
+
         BlockState state = event.getLevel().getBlockState(event.getPos());
         if (!isAnyWoodenCauldron(state)) return;
 
-        // Cancel the event so we don't trigger vanilla logic or block placement
+        // Cancel the event so we don't trigger vanilla behavior or swing twice
         event.setCanceled(true);
         event.setCancellationResult(net.minecraft.world.InteractionResult.sidedSuccess(event.getLevel().isClientSide()));
 
         if (!event.getLevel().isClientSide()) {
-            execute(event.getLevel(), event.getPos(), (Player) event.getEntity(), event.getHand());
+            execute(event.getLevel(), event.getPos(), event.getEntity(), event.getHand());
         }
     }
 
     public static void execute(LevelAccessor world, BlockPos pos, Player player, InteractionHand hand) {
         ItemStack heldStack = player.getItemInHand(hand);
         BlockState state = world.getBlockState(pos);
+        
         ResourceLocation itemRL = ForgeRegistries.ITEMS.getKey(heldStack.getItem());
         if (itemRL == null) return;
-        String registryName = itemRL.toString();
 
-        // --- IDENTIFICATION ---
-        boolean isWoodenBucket = registryName.equals("woodenbucket:wooden_bucket");
-        
-        // --- FLUID DETECTION ---
-        boolean hasWater = false;
-        if (heldStack.is(Items.WATER_BUCKET)) {
-            hasWater = true;
-        } else if (isWoodenBucket && heldStack.hasTag()) {
-            CompoundTag nbt = heldStack.getTag();
-            if (nbt.contains("Fluid") && nbt.getCompound("Fluid").getString("FluidName").equals("minecraft:water")) hasWater = true;
-        }
+        String itemID = itemRL.toString();
+        boolean isWoodenBucket = itemID.equals("woodenbucket:wooden_bucket");
+        boolean isCeramicEmpty = itemRL.equals(CERAMIC_BUCKET);
+        boolean isCeramicWater = itemRL.equals(CERAMIC_BUCKET_WATER);
 
-        boolean isEmptyBucket = heldStack.is(Items.BUCKET) || ((isWoodenBucket) && !hasWater);
+        // DETECT WATER IN HAND
+        boolean hasWaterInHand = heldStack.is(Items.WATER_BUCKET) || isCeramicWater || 
+            (isWoodenBucket && hasWoodenBucketFluid(heldStack, "minecraft:water"));
 
-        // --- INTERACTION LOGIC ---
+        // DETECT EMPTY CONTAINER IN HAND
+        boolean isContainerEmpty = heldStack.is(Items.BUCKET) || isCeramicEmpty || 
+            (isWoodenBucket && !hasWoodenBucketFluid(heldStack, "minecraft:water"));
 
-        // 1. FILL CAULDRON (Bucket -> Cauldron)
-        // Requires: Water Bucket + Cauldron Level 0
-        if (hasWater && state.is(ExtraSurvivalModBlocks.WOODEN_CAULDRON.get())) {
+        // 1. FILL CAULDRON (Needs Empty Cauldron + Water Bucket)
+        if (hasWaterInHand && state.is(ExtraSurvivalModBlocks.WOODEN_CAULDRON.get())) {
             world.setBlock(pos, ExtraSurvivalModBlocks.WOODEN_CAULDRON_LEVEL_3.get().defaultBlockState(), 3);
             
-            ItemStack resultStack = heldStack.copy();
-            if (heldStack.is(Items.WATER_BUCKET)) {
-                resultStack = new ItemStack(Items.BUCKET);
-            } else {
-                resultStack.removeTagKey(isWoodenBucket ? "Fluid" : "fluid");
-                if (isWoodenBucket) applyWoodenBucketDamage(player, resultStack);
-            }
-            
-            exchangeItem(player, hand, heldStack, resultStack);
+            ItemStack result = getEmptyContainer(itemID, isWoodenBucket, heldStack, player);
+            exchangeItem(player, hand, heldStack, result);
             playSound(world, pos, SoundEvents.BUCKET_EMPTY);
-        } 
-        
-        // 2. EMPTY CAULDRON (Cauldron -> Bucket)
-        // Requires: Empty Bucket + Cauldron Level 3
-        else if (isEmptyBucket && isWoodenCauldronFull(state)) {
+        }
+
+        // 2. EMPTY CAULDRON (Needs Full Cauldron + Empty Bucket)
+        else if (isContainerEmpty && state.is(ExtraSurvivalModBlocks.WOODEN_CAULDRON_LEVEL_3.get())) {
             world.setBlock(pos, ExtraSurvivalModBlocks.WOODEN_CAULDRON.get().defaultBlockState(), 3);
             
-            ItemStack resultStack = heldStack.copy();
-            if (heldStack.is(Items.BUCKET)) {
-                resultStack = new ItemStack(Items.WATER_BUCKET);
-            } else {
-                CompoundTag fluidData = new CompoundTag();
-                fluidData.putString("FluidName", "minecraft:water");
-                fluidData.putInt("Amount", 1000);
-                resultStack.getOrCreateTag().put(isWoodenBucket ? "Fluid" : "fluid", fluidData);
-                if (isWoodenBucket) applyWoodenBucketDamage(player, resultStack);
-            }
-            
-            exchangeItem(player, hand, heldStack, resultStack);
+            ItemStack result = getWaterContainer(itemID, isWoodenBucket, heldStack, player);
+            exchangeItem(player, hand, heldStack, result);
             playSound(world, pos, SoundEvents.BUCKET_FILL);
         }
-        
-        // 3. BOTTLE LOGIC (Full Cauldron -> Water Bottle)
-        else if (heldStack.is(Items.GLASS_BOTTLE) && isWoodenCauldronFull(state)) {
-            world.setBlock(pos, ExtraSurvivalModBlocks.WOODEN_CAULDRON_LEVEL_2.get().defaultBlockState(), 3);
+
+        // 3. BOTTLE INTERACTION (Incremental)
+        else if (heldStack.is(Items.GLASS_BOTTLE) && !state.is(ExtraSurvivalModBlocks.WOODEN_CAULDRON.get())) {
+            drainOneLevel(world, pos, state);
             ItemStack waterBottle = new ItemStack(Items.POTION);
             waterBottle.getOrCreateTag().putString("Potion", "minecraft:water");
             exchangeItem(player, hand, heldStack, waterBottle);
@@ -111,50 +91,78 @@ public class RightClickOnWoodenCauldronWithItemProcedure {
         }
     }
 
-    private static void applyWoodenBucketDamage(Player player, ItemStack bucket) {
-        if (player.getAbilities().instabuild) return;
-        
-        // 50% chance to take 1 damage (Averages to 0.5 durability loss per use)
-        if (RANDOM.nextBoolean()) {
-            bucket.setDamageValue(bucket.getDamageValue() + 1);
+    private static boolean hasWoodenBucketFluid(ItemStack stack, String fluidName) {
+        CompoundTag tag = stack.getTag();
+        return tag != null && tag.contains("Fluid") && 
+               fluidName.equals(tag.getCompound("Fluid").getString("FluidName"));
+    }
+
+    private static ItemStack getEmptyContainer(String itemID, boolean isWooden, ItemStack held, Player player) {
+        if (itemID.equals("minecraft:water_bucket")) return new ItemStack(Items.BUCKET);
+        if (itemID.equals(CERAMIC_BUCKET_WATER.toString())) return new ItemStack(ForgeRegistries.ITEMS.getValue(CERAMIC_BUCKET));
+        if (isWooden) {
+            ItemStack res = held.copy();
+            res.removeTagKey("Fluid");
+            applyWoodenBucketDamage(player, res);
+            return res;
+        }
+        return ItemStack.EMPTY;
+    }
+
+    private static ItemStack getWaterContainer(String itemID, boolean isWooden, ItemStack held, Player player) {
+        if (itemID.equals("minecraft:bucket")) return new ItemStack(Items.WATER_BUCKET);
+        if (itemID.equals(CERAMIC_BUCKET.toString())) return new ItemStack(ForgeRegistries.ITEMS.getValue(CERAMIC_BUCKET_WATER));
+        if (isWooden) {
+            ItemStack res = held.copy();
+            CompoundTag fluid = new CompoundTag();
+            fluid.putString("FluidName", "minecraft:water");
+            fluid.putInt("Amount", 1000);
+            res.getOrCreateTag().put("Fluid", fluid);
+            applyWoodenBucketDamage(player, res);
+            return res;
+        }
+        return ItemStack.EMPTY;
+    }
+
+    private static void drainOneLevel(LevelAccessor world, BlockPos pos, BlockState state) {
+        if (state.is(ExtraSurvivalModBlocks.WOODEN_CAULDRON_LEVEL_3.get())) {
+            world.setBlock(pos, ExtraSurvivalModBlocks.WOODEN_CAULDRON_LEVEL_2.get().defaultBlockState(), 3);
+        } else if (state.is(ExtraSurvivalModBlocks.WOODEN_CAULDRON_LEVEL_2.get())) {
+            world.setBlock(pos, ExtraSurvivalModBlocks.WOODEN_CAULDRON_LEVEL_1.get().defaultBlockState(), 3);
+        } else {
+            world.setBlock(pos, ExtraSurvivalModBlocks.WOODEN_CAULDRON.get().defaultBlockState(), 3);
         }
     }
 
     private static void exchangeItem(Player player, InteractionHand hand, ItemStack held, ItemStack result) {
         if (player.getAbilities().instabuild) return;
-
-        // Check if the item broke (Damage exceeds max durability)
-        if (result.isDamageableItem() && result.getDamageValue() >= result.getMaxDamage()) {
-            held.shrink(1);
-            player.playSound(SoundEvents.ITEM_BREAK, 1.0F, 1.0F);
-            // Result is now empty, so we don't set it in hand unless held is truly empty
-            if (held.isEmpty()) player.setItemInHand(hand, ItemStack.EMPTY);
+        
+        held.shrink(1);
+        if (held.isEmpty()) {
+            player.setItemInHand(hand, result);
         } else {
-            held.shrink(1);
-            if (held.isEmpty()) {
-                player.setItemInHand(hand, result);
-            } else {
-                if (!player.getInventory().add(result)) {
-                    player.drop(result, false);
-                }
+            if (!player.getInventory().add(result)) {
+                player.drop(result, false);
             }
         }
     }
 
-    private static boolean isAnyWoodenCauldron(BlockState state) {
-        return state.is(ExtraSurvivalModBlocks.WOODEN_CAULDRON.get()) 
-            || state.is(ExtraSurvivalModBlocks.WOODEN_CAULDRON_LEVEL_1.get()) 
-            || state.is(ExtraSurvivalModBlocks.WOODEN_CAULDRON_LEVEL_2.get())
-            || state.is(ExtraSurvivalModBlocks.WOODEN_CAULDRON_LEVEL_3.get());
+    private static void applyWoodenBucketDamage(Player player, ItemStack bucket) {
+        if (!player.getAbilities().instabuild && RANDOM.nextBoolean()) {
+            bucket.setDamageValue(bucket.getDamageValue() + 1);
+        }
     }
 
-    private static boolean isWoodenCauldronFull(BlockState state) {
-        return state.is(ExtraSurvivalModBlocks.WOODEN_CAULDRON_LEVEL_3.get());
+    private static boolean isAnyWoodenCauldron(BlockState state) {
+        return state.is(ExtraSurvivalModBlocks.WOODEN_CAULDRON.get()) ||
+               state.is(ExtraSurvivalModBlocks.WOODEN_CAULDRON_LEVEL_1.get()) ||
+               state.is(ExtraSurvivalModBlocks.WOODEN_CAULDRON_LEVEL_2.get()) ||
+               state.is(ExtraSurvivalModBlocks.WOODEN_CAULDRON_LEVEL_3.get());
     }
 
     private static void playSound(LevelAccessor world, BlockPos pos, net.minecraft.sounds.SoundEvent sound) {
-        if (world instanceof Level _level) {
-            _level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0f, 1.0f);
+        if (world instanceof Level level) {
+            level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0f, 1.0f);
         }
     }
 }

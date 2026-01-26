@@ -1,0 +1,9 @@
+{
+  "parent": "extra_survival:custom/campfire_off_1",
+  "textures": {
+    "all": "minecraft:block/campfire_log",
+    "particle": "minecraft:block/campfire_log",
+    "missing": "minecraft:block/campfire_log"
+  },
+  "render_type": "solid"
+}

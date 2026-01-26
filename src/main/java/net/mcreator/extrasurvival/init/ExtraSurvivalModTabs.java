@@ -24,6 +24,7 @@ public class ExtraSurvivalModTabs {
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.extra_survival.extra_survival")).icon(() -> new ItemStack(ExtraSurvivalModBlocks.WOODEN_CAULDRON.get())).displayItems((parameters, tabData) -> {
 				tabData.accept(ExtraSurvivalModBlocks.WOODEN_CAULDRON.get().asItem());
 				tabData.accept(ExtraSurvivalModBlocks.BAIT.get().asItem());
+				tabData.accept(ExtraSurvivalModItems.CAMPFIRE_LOG.get());
 			}).build());
 
 	@SubscribeEvent
